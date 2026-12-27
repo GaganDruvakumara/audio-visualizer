@@ -10,14 +10,18 @@ body {
     align-items: center;
     justify-content: center;
     height: 100vh;
-    background-color: #20202e;
-    color: #fff;
+    background-color: #3bb5e6;
+    color: #000000;
     font-family: Arial, sans-serif;
 }
 
 canvas {
     display: block;
-    margin-top: 20px;
-    width: 800px;
-    height: 400px;
+    width: 100vw;
+    height: 600px;
+}
+
+#sandCanvas {
+    display: block;
+    height: 30vh;
 }
