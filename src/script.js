@@ -7,7 +7,7 @@ let audioCtx;
 let data;
 let analyser;
 
-audio.load();
+ctx.fillStyle = "#fff";
 
 file.onchange = () => {
     if (!file.files.length) return;
@@ -21,7 +21,7 @@ audio.onplay = () => {
         analyser = audioCtx.createAnalyser();
         source.connect(analyser);
         analyser.connect(audioCtx.destination);
-        analyser.fftSize = 128;
+        analyser.fftSize = 2048;
         data = new Uint8Array(analyser.frequencyBinCount);
         draw();
     }
@@ -35,9 +35,7 @@ function draw() {
 
     for (let i = 0; i < data.length; i++) {
         const height = data[i];
-        ctx.fillRect (i * barWidth, height, barWidth - 1, height+5);
+        ctx.fillRect(i * barWidth, canvas.height - height, barWidth+1, 2);
     }
     requestAnimationFrame(draw);
 }
-
-console.log(audio.networkState);
