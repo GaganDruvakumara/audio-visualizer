@@ -7,6 +7,8 @@ let audioCtx;
 let data;
 let analyser;
 
+audio.load();
+
 file.onchange = () => {
     if (!file.files.length) return;
     audio.src = URL.createObjectURL(file.files[0]);
@@ -33,7 +35,9 @@ function draw() {
 
     for (let i = 0; i < data.length; i++) {
         const height = data[i];
-        ctx.fillRect(i * barWidth, canvas.height - height, barWidth - 1, height);
+        ctx.fillRect (i * barWidth, height, barWidth - 1, height+5);
     }
     requestAnimationFrame(draw);
 }
+
+console.log(audio.networkState);
