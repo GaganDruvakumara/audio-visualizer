@@ -21,7 +21,7 @@ audio.onplay = () => {
         analyser = audioCtx.createAnalyser();
         source.connect(analyser);
         analyser.connect(audioCtx.destination);
-        analyser.fftSize = 2048;
+        analyser.fftSize = 16384;
         data = new Uint8Array(analyser.frequencyBinCount);
         draw();
     }
@@ -35,7 +35,7 @@ function draw() {
 
     for (let i = 0; i < data.length; i++) {
         const height = data[i];
-        ctx.fillRect(i * barWidth, canvas.height - height, barWidth+1, 2);
+        ctx.fillRect(i * barWidth, canvas.height - height, barWidth, 2);
     }
     requestAnimationFrame(draw);
 }
